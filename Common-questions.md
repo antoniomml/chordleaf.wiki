@@ -4,7 +4,7 @@
 
 ## Where are my songs saved?
 
-Chordleaf saves your open songs in this browser, on this website. It has no account or cloud sync. Other devices, browsers and website addresses have separate storage. Export a **Workspace backup · JSON** to keep everything, or export a Chordleaf TXT file to keep one editable song. See [privacy and storage](https://github.com/antoniomml/chordleaf/wiki/Privacy-and-storage).
+Chordleaf saves your open and closed songs in this browser, on this website. Closing a song moves it to **Recent**; **View all** shows every stored closed song. Songs stay there until you explicitly remove them. It has no account or cloud sync. Other devices, browsers and website addresses have separate storage. Export a **Workspace backup · JSON** to keep everything, even when all songs are closed, or choose **Export → Download editable project** to preserve one song as `.chordleaf.json`. Open it through **New song → Open editable project**. TXT and ChordPro remain useful interchange formats. See [privacy and storage](https://github.com/antoniomml/chordleaf/wiki/Privacy-and-storage).
 
 ## How do I put a chord over a particular syllable?
 
@@ -16,7 +16,7 @@ TXT, CHO, ChordPro, text-based PDF and DOCX. A scanned PDF needs OCR before Chor
 
 ## Why did importing a website fail?
 
-Website import supports accessible chord pages from Cifra Club, LaCuerda and Ultimate Guitar. A provider can change its page, block automated requests or require access Chordleaf cannot provide. Try a supported chord page, then use text or file import if it still fails. Chordleaf does not bypass provider restrictions.
+Website import supports accessible chord pages from LaCuerda, AcordesWeb, TusAcordes, Chordie, Acordes.cc and Ultimate Guitar. Cifra Club commonly blocks server downloads; saved HTML can still be parsed locally when the dialog offers that fallback. A provider can change its page, block automated requests or require access Chordleaf cannot provide. Try a supported chord page, then use text or file import if it still fails. Chordleaf does not bypass provider restrictions.
 
 ## How do I print or share a song?
 
@@ -24,7 +24,7 @@ Use **Export → PDF** for a fixed printable page, **Word · DOCX** for further 
 
 ## Can I use Chordleaf on a phone?
 
-Yes. The editor and page preview stack on narrow screens. Export a copy before switching devices: songs do not sync automatically.
+Yes. Phones use separate Document, Edit, Harmony and Preview views. Switch views with the bottom navigation, and pinch the sheet to zoom. Export a copy before switching devices: songs do not sync automatically.
 
 ## What if my saved workspace cannot open?
 
@@ -37,3 +37,7 @@ No. **EN / ES** changes the controls; your lyrics, chords and titles stay as wri
 ## Does Chordleaf upload my music?
 
 Editing, local file imports and exports happen in your browser. For **Import from a website**, the server receives the URL you provide and downloads that public page. It does not receive your edited song. See [privacy and storage](https://github.com/antoniomml/chordleaf/wiki/Privacy-and-storage).
+
+## Can I install it on Mac?
+
+The website works in current Mac browsers. Browser installation depends on the browser; Firefox desktop does not generally offer the same built-in PWA installation as Chromium or Safari. A separate Electron candidate targets Apple Silicon and macOS 15+, but it is not a public verified installer until signing, notarization and release checks pass. Check the official [releases](https://github.com/antoniomml/chordleaf/releases) for actual downloadable assets. Web and desktop libraries are separate; transfer editable projects or a workspace backup.

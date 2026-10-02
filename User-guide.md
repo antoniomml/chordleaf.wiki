@@ -4,7 +4,7 @@
 
 Use **EN / ES** in the top bar to choose English or Spanish. The app starts in your browser language (English for languages other than Spanish). This guide uses the English control labels. Changing the interface does not translate songs.
 
-The workspace has a compact navigation rail, an editing sidebar and a sheet preview. **Document**, **Key** and **Chords** switch the entire sidebar. Your text and cursor remain in place when you return to Document.
+The desktop workspace has a navigation rail, an editing panel and a sheet preview. Choose Document settings, Lyrics, Song chords, Key, Search or Identify. On phones, the bottom navigation switches between Document, Edit, Harmony and Preview; Harmony contains key analysis, song chords, search and identification. Your text and cursor remain in place.
 
 ![The Chordleaf workspace with a song editor and page preview](https://raw.githubusercontent.com/antoniomml/chordleaf/main/docs/images/workspace.png)
 
@@ -27,7 +27,7 @@ Chordleaf opens without a sample song. Choose the large **New song** action, the
 | PDF with selectable text | Lyrics, chords, headers and columns recovered from their positions. Review the result.                              |
 | Word (.docx)             | Text and identifiable column structure. Review titles and alignment.                                                |
 
-Imports accept up to **10 MiB per file**, **50 PDF pages** and **50,000 text characters per song**. Large or complex documents can still take longer to process. Scanned PDFs need external OCR. Convert legacy `.doc` files to `.docx` first. Each song opens in a tab. Closing a song with unexported changes requires confirmation.
+Imports accept up to **10 MiB per file**, **50 PDF pages** and **50,000 text characters per song**. Direct edits, chord insertion and transposition use the same song text limit. Large or complex documents can still take longer to process. Scanned PDFs need external OCR. Convert legacy `.doc` files to `.docx` first. Each song opens in a tab. Closing a song saves it in **Recent**, without a confirmation. Closed songs remain available until explicitly removed; **View all** shows the whole list. If browser storage is full or unavailable, the song stays open so you can export it.
 
 ## Place a chord precisely
 
@@ -38,15 +38,23 @@ Write its symbol in brackets immediately before the letter where it should sound
 A mor[Emaj7]ning beside the [Abm7b5]sea.
 ```
 
-In `mor[Emaj7]ning`, the chord starts at **n**. Brackets take no space on the sheet. If long symbols collide, they stack vertically without moving the lyric anchor. Transposition, font size and columns preserve those anchors. A manual line break gives more control over long verses. Emoji and combining characters may not align like ordinary monospaced text.
+In `mor[Emaj7]ning`, **n** is the chord’s reference character. Labels use their middle character for odd lengths and the left middle character for even lengths: `E` places E over the letter, `Em` starts over that letter and spans the next one, and `Em7` places m over it. Preview, PDF and Word share this alignment. Brackets take no space on the sheet. If long symbols collide, the printed layout adds horizontal spacing to keep them on one row. Source lyrics and saved chord anchors remain unchanged. Transposition, font size and columns preserve those anchors. A manual line break gives more control over long verses. Emoji and combining characters may not align like ordinary monospaced text.
 
 ## Write comfortably
 
-Drag the vertical divider to resize the editor. Focus it with Tab and use Left/Right; Home or double-click restores its starting width. On mobile, the sidebar and sheet stack vertically.
+Drag the vertical divider to resize the editor. Focus it with Tab and use Left/Right; Home or double-click restores its starting width. On mobile, switch between Edit and Preview with the bottom navigation; pinch the sheet to zoom.
 
 The expand icon beside **Lyrics and chords** opens a larger editor with the same text, cursor and undo history. **Done** or Escape returns to the document. Changes save while typing.
 
-The preview's pencil enables editing directly on the sheet. Select a verse; Enter commits, Escape cancels and Shift+Enter adds a line break.
+The preview opens at a readable A4 width. **Fill width** expands it to the available space and follows changes to the editor width.
+
+The preview's pencil enables editing directly on the sheet. Select the lyric to edit only its words: chord tokens are hidden in this editor and follow their anchored text as you insert or delete words. Enter commits, Escape cancels and Shift+Enter adds a line break. The **Lyrics** section keeps the complete source with chord brackets for raw editing.
+
+Use **Align** beside the text editor's expand control, or enable the preview pencil, to move chords directly on the sheet. Drag a chord over the lyric; the highlighted cell shows its target letter. A compact floating set of controls appears when you select a chord, showing only its name. Tap that name to rename just the chord; on desktop you can also double-click the chord directly. The left/right buttons move it one character at a time; a focused chord also accepts Left/Right, Home and End. On phones, alignment opens the sheet and increases the view zoom when needed so lyrics remain readable. Page edges scroll while you drag. The **Done** action or the preview pencil ends editing and restores the previous view zoom.
+
+Each completed move updates the original bracket token immediately. **Undo** restores alignment changes until another source edit invalidates that history; it remains available after deselecting a chord. Use the pencil action (**Edit verse lyrics**) for the selected verse or tap the lyric directly, including while a chord is selected. Touch cancellation discards the current drag. Literal bracketed headings, other chord occurrences and lyric line breaks are preserved. Instrumental chord sequences keep their normal flow. Editing the title or artist uses a discreet underline; keyboard navigation still highlights the focused text.
+
+![Moving a chord directly on the sheet on a phone](https://raw.githubusercontent.com/antoniomml/chordleaf/main/docs/images/chord-alignment-mobile.png)
 
 ## Browse, edit and print chord diagrams
 
@@ -102,15 +110,15 @@ Write `{column}` on its own line to start another column, or another page in a s
 | Word · DOCX | Further editing in a word processor; rendering may vary.                       |
 | Text · TXT  | Preserving lyrics, anchors, settings and custom diagrams for exact re-editing. |
 
-Preview, PDF and Word share a layout model. Reimported PDF or Word reconstructs that model from appearance, so review chord placements. TXT is the best editing backup. Autosave belongs to this browser: export before changing devices or clearing browser data.
+Preview, PDF and Word share a layout model. Reimported PDF or Word reconstructs that model from appearance, so review chord placements. An editable `.chordleaf.json` project preserves one song, its settings and diagrams; use **Export → Download editable project**, then **New song → Open editable project** to reopen it. TXT and ChordPro remain useful interchange formats. Autosave belongs to this browser: export before changing devices or clearing browser data.
 
 ## Import a song and fit the page
 
-**New song** always opens the initial menu: **Import text or a file**, **Import from a website**, then **Start from scratch**. Each import option opens its own screen; **← Back** returns to the menu. Closing and reopening starts fresh. Paste lyrics with aligned chords or open TXT, ChordPro, text-based PDF or DOCX. Legacy `.doc` files must first be saved as `.docx`.
+**New song** always opens the initial menu: **Import text or a file**, **Import from a website**, then **Start from scratch**. The menu also offers **Open editable project** and, when enabled, experimental audio import. Each import option opens its own screen; **← Back** returns to the menu. Closing and reopening starts fresh. Paste lyrics with aligned chords or open TXT, ChordPro, text-based PDF or DOCX. Legacy `.doc` files must first be saved as `.docx`.
 
-For a web import, paste an HTTPS song URL from Cifra Club, LaCuerda or Ultimate Guitar. Chordleaf converts the accessible chord version into editable lyrics and anchored chords. LaCuerda supports both its normal chord page and its `/TXT/` link; its six-string fingering legends are left out of the song text. Ultimate Guitar supports `tabs.ultimate-guitar.com` and Spanish `es.ultimate-guitar.com` chord pages. Integrations are maintained per provider rather than per song, so a provider markup change can require an adapter update. Search pages, protected content and tablature-only versions are not supported. The source URL is kept with the working song. A running Chordleaf server is needed for this option.
+For a web import, paste an HTTPS song URL from LaCuerda, AcordesWeb, TusAcordes, Chordie, Acordes.cc or Ultimate Guitar. Cifra Club often blocks server requests; its saved HTML can still be parsed locally when offered. Chordleaf converts the accessible chord version into editable lyrics and anchored chords. LaCuerda supports both its normal chord page and its `/TXT/` link; its six-string fingering legends are left out of the song text. Ultimate Guitar supports `tabs.ultimate-guitar.com` and Spanish `es.ultimate-guitar.com` chord pages. Integrations are maintained per provider rather than per song, so a provider markup change can require an adapter update. Search pages, protected content and tablature-only versions are not supported. The source URL is kept with the working song. A running Chordleaf server is needed for this option.
 
-Every import tries one and two columns, 6–10 mm margins and 8–20 pt type, choosing the largest font that fits on one A4 page. Imported column/page breaks are reflowed. At equal font sizes, one column and 10 mm margins take preference. Longer songs keep all their content on multiple pages rather than shrinking below 8 pt. **Fit to one page** repeats this search; all document controls remain editable afterwards.
+Every import tries one and two columns, 6–10 mm margins and 8–12 pt type, choosing the largest font that fits on one A4 page. Imported column/page breaks are reflowed. At equal font sizes, one column and 10 mm margins take preference. Longer songs keep all their content on multiple pages rather than shrinking below 8 pt. **Fit to one page** repeats this search; all document controls remain editable afterwards.
 
 The preview, PDF and Word documents include a small grey **Chordleaf** footer. Catalog diagrams use the original fingering's barre information, including full and partial barres; unknown custom shapes infer a conservative barre when possible.
 
@@ -124,11 +132,11 @@ Bracketed sequences remain independent of the following lyric line. Plain import
 
 If saved data cannot be read, Chordleaf leaves the original browser storage untouched and shows **Recover data**. Download that JSON file and keep it private; it can contain your songs. Export any new work as TXT before leaving. Ask for help using an invented example rather than posting the recovery file publicly. Once you have recovered or backed up everything you need, clear this site's stored data in your browser settings to start a clean session. Recovery JSON is a diagnostic backup, not a supported song-import format.
 
-Chordleaf allows one active editor per browser profile and origin. A second browser tab asks you to close the first before continuing, preventing stale windows from overwriting saved songs. The song tabs inside Chordleaf are safe to use together. An up-to-date HTTPS browser with Web Locks support is required.
+Chordleaf allows one active editor per browser profile and origin. A second browser tab offers **Use here**. The current tab saves before handing over. If saving fails or the tab does not respond, the current tab keeps its editing lease; export your changes there before retrying. The song tabs inside Chordleaf are safe to use together. An up-to-date HTTPS browser with Web Locks support is required.
 
 ## Full workspace backups
 
-Choose **Export → Workspace backup · JSON** to save all open songs, layouts and custom chord shapes. To restore, choose **New song → Import text or file → Open file** and select the JSON backup. Restored songs become new tabs; existing songs are preserved. The versioned format currently supports up to 500 songs, 50,000 characters per song and 10 MiB per import. Future unsupported versions are rejected rather than guessed.
+Choose **Export → Workspace backup · JSON** to save all open and closed songs, layouts and custom chord shapes. This option remains available with no open song. To restore, choose **New song → Open editable project** and select the JSON backup. Open songs become new tabs and closed songs return to **Recent**; existing songs are preserved. Older backups containing only open songs still work. The versioned format supports up to 500 songs in total, 50,000 characters per song and 10 MiB per file. A backup that exceeds these limits is rejected before download; export individual projects if your library is larger. Future unsupported versions are rejected rather than guessed.
 
 Export a workspace backup before moving between a preview address and your final domain: browser storage does not move between websites. Keep the backup somewhere safe; it contains your song content.
 
